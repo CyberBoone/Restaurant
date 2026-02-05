@@ -1,0 +1,53 @@
+CS1010 Project 2
+# Name: Mikaeel Boone
+# Due: 09/29/2024
+# Purpose:The wood catering service has asked you to write a computer program
+# to produce a customer's bill. The customer will pay a standard tax rate of
+# 7.5% and will also be assessed a flat 15% tip.
+# Step 1. Number of adults to be served
+# Step 2. Number of children to be served
+
+#-------------------------------------------------------------------------------
+
+def main():
+    pass
+
+if __name__ == '__main__':
+    main()
+#Constants
+Tax_Rate = 0.075
+Tip_Rate = 0.15
+Child_meal_discount = 0.60
+#Input
+num_adults = int(input("Enter the number of adults: "))
+num_children = int(input("Enter the number of children: "))
+adult_meal_price = float(input("Enter the adult meal price: "))
+dessert_price = float(input("Enter the dessert price: "))
+deposit = float(input("Enter the amount of deposit: "))
+print("_" * 40)
+print("Wood Catering Calculator")
+print("_" * 40)
+#Calculations
+adult_meal_cost = num_adults * adult_meal_price
+children_meal_cost = num_children * (adult_meal_price * 0.6)
+dessert_cost = (num_adults + num_children) * dessert_price
+subtotal = adult_meal_cost + children_meal_cost + dessert_cost
+tax = subtotal * Tax_Rate
+total = subtotal + tax
+tip = total * Tip_Rate
+final_bill = total + tip - deposit
+#Output
+print(f"{num_adults} Adult meal cost: ${adult_meal_cost:.2f}")
+print(f"{num_children} Children meal cost: ${children_meal_cost:.2f}")
+print(f"{num_adults + num_children} Dessert cost: ${dessert_cost:.2f}")
+print("_" * 40)
+print(f"Subtotal: ${subtotal:.2f}")
+print(f"Tax: ${tax:.2f}")
+print("_" * 40)
+print(f"Total: ${total:.2f}")
+print(f"Added Gratituity: ${tip:.2f}")
+print(f"Less Deposit: -${deposit:.2f}")
+print("_" * 40)
+print(f"Balance Due: ${final_bill:.2f}")
+print("_" * 40)
+print("_" * 40)
